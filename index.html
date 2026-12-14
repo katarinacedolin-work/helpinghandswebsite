@@ -760,10 +760,12 @@ footer{padding:64px 0 32px!important}
 </div>
 </div>
 <form id="partnerForm" style="flex:1 1 420px;min-width:0;background:#fff;box-shadow:0 1px 0 rgba(38,32,30,.04),0 28px 64px rgba(38,32,30,.09);border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:20px">
-<div style="display:flex;flex-direction:column;gap:8px"><label for="p-name">Your name</label><input id="p-name" type="text" placeholder="Full name"></div>
-<div style="display:flex;flex-direction:column;gap:8px"><label for="p-org">Organization</label><input id="p-org" type="text" placeholder="Organization name"></div>
-<div style="display:flex;flex-direction:column;gap:8px"><label for="p-email">Email</label><input id="p-email" type="email" placeholder="you@organization.org"></div>
-<div style="display:flex;flex-direction:column;gap:8px"><label for="p-service">What can you provide?</label><textarea id="p-service" rows="3" placeholder="Describe the service, supplies or funding you can offer"></textarea></div>
+<div style="display:flex;flex-direction:column;gap:8px"><label for="p-name">Your name</label><input id="p-name" name="entry.1654017833" type="text" placeholder="Full name" required autocomplete="name"></div>
+<div style="display:flex;flex-direction:column;gap:8px"><label for="p-org">Organization</label><input id="p-org" name="entry.1174459029" type="text" placeholder="Organization name" required autocomplete="organization"></div>
+<div style="display:flex;flex-direction:column;gap:8px"><label for="p-email">Email</label><input id="p-email" name="entry.687736301" type="email" placeholder="you@organization.org" required autocomplete="email"></div>
+<div style="display:flex;flex-direction:column;gap:8px"><label for="p-type">Partnership type</label><select id="p-type" name="entry.950295065" required style="font:inherit;font-size:16px;padding:16px 18px;border:1.5px solid #E5D5CE;border-radius:12px;background:#fff;color:#26201E;min-height:56px"><option value="" disabled selected>Choose one</option><option value="Service partner — staff a station at the resource fair">Service partner: staff a station at the fair</option><option value="In-kind partner — donate supplies, food, or space">In-kind partner: donate supplies, food or space</option><option value="Sponsor — fund a station and receive recognition on-site and online">Sponsor: fund a station and get recognized</option></select></div>
+<div style="display:flex;flex-direction:column;gap:8px"><label for="p-service">What can you provide?</label><textarea id="p-service" name="entry.1153491671" rows="3" placeholder="Describe the service, supplies, space or funding you can offer" required></textarea></div>
+<div style="display:flex;flex-direction:column;gap:8px"><label for="p-more">Anything else? <span style="font-weight:400;color:#7A6E69">(optional)</span></label><textarea id="p-more" name="entry.1390399717" rows="2" placeholder="Questions or extra details"></textarea></div>
 <button type="submit" class="btn btn-p" style="padding:20px;font-size:17px">Send partnership request</button><p class="note" id="partnerNote" role="status"></p>
 </form>
 </div>
@@ -852,7 +854,12 @@ footer{padding:64px 0 32px!important}
   });
   document.getElementById('partnerForm').addEventListener('submit', (e) => {
     e.preventDefault();
-    document.getElementById('partnerNote').textContent = 'This form is not connected yet, so nothing was sent. [Connect a form service here.]';
+    const f = e.currentTarget, note = document.getElementById('partnerNote'), btn = f.querySelector('button[type=submit]');
+    if (!f.reportValidity()) return;
+    btn.disabled = true; btn.textContent = 'Sending...'; note.textContent = '';
+    fetch('https://docs.google.com/forms/d/e/1FAIpQLSc0sbLXH8c65Jy-YlDDp-tqcrBdM1mmvp1u-g0hkA2Cwy1eFw/formResponse', { method: 'POST', mode: 'no-cors', body: new FormData(f) })
+      .then(() => { f.reset(); btn.textContent = 'Request sent'; note.textContent = 'Thank you! Your partnership request was sent. Our team will reach out by email soon.'; })
+      .catch(() => { btn.disabled = false; btn.textContent = 'Send partnership request'; note.textContent = 'Something went wrong sending your request. Please try again, or email partnerships@helpinghandsforhomelessness.org.'; });
   });
 
   // Menu on smaller screens
