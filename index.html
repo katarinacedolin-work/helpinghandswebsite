@@ -344,7 +344,7 @@ footer{padding:64px 0 32px!important}
 <div role="group" aria-label="Gift amount" class="give-amts">
 <button type="button" class="gb" data-gift="25" aria-pressed="true">$25</button><button type="button" class="gb" data-gift="100" aria-pressed="false">$100</button><button type="button" class="gb" data-gift="500" aria-pressed="false">$500</button>
 </div>
-<a class="btn btn-p give-go" href="#give" id="giftGo">Give $25</a>
+<a class="btn btn-p give-go" href="https://gofund.me/8509ade16" target="_blank" rel="noopener" id="giftGo">Give $25</a>
 </div>
 <p class="give-line" id="giftLine">Funds hygiene and hydration kits for guests at our next fair.</p>
 </div>
@@ -848,7 +848,8 @@ footer{padding:64px 0 32px!important}
   for (const b of segs) b.addEventListener('click', () => { freq = b.dataset.freq; render(); });
   document.getElementById('giftGo').addEventListener('click', () => { amt = gift; render(); });
   document.getElementById('donateBtn').addEventListener('click', () => {
-    document.getElementById('donateNote').textContent = 'Online checkout is not connected yet. [Link your payment page here.]';
+    window.open('https://gofund.me/8509ade16', '_blank', 'noopener');
+    document.getElementById('donateNote').textContent = 'Opening our GoFundMe page in a new tab. Choose your gift amount there.';
   });
   document.getElementById('partnerForm').addEventListener('submit', (e) => {
     e.preventDefault();
