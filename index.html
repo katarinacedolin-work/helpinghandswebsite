@@ -344,7 +344,7 @@ footer{padding:64px 0 32px!important}
 <div role="group" aria-label="Gift amount" class="give-amts">
 <button type="button" class="gb" data-gift="25" aria-pressed="true">$25</button><button type="button" class="gb" data-gift="100" aria-pressed="false">$100</button><button type="button" class="gb" data-gift="500" aria-pressed="false">$500</button>
 </div>
-<a class="btn btn-p give-go" href="https://gofund.me/8509ade16" target="_blank" rel="noopener" id="giftGo">Give $25</a>
+<a class="btn btn-p give-go" href="https://gofund.me/8509ade16" target="_blank" rel="noopener noreferrer" id="giftGo">Give $25</a>
 </div>
 <p class="give-line" id="giftLine">Funds hygiene and hydration kits for guests at our next fair.</p>
 </div>
@@ -742,7 +742,7 @@ footer{padding:64px 0 32px!important}
 <button type="button" class="pick" data-amt="25" aria-pressed="false">$25</button><button type="button" class="pick" data-amt="50" aria-pressed="true">$50</button><button type="button" class="pick" data-amt="100" aria-pressed="false">$100</button><button type="button" class="pick" data-amt="250" aria-pressed="false">$250</button><button type="button" class="pick" data-amt="500" aria-pressed="false">$500</button>
 </div>
 <p class="body" style="font-size:16px;line-height:1.5;min-height:48px" id="impactLine">Your $50 gift helps stock kits, meals and services for guests at our next fair.</p>
-<button type="button" class="btn btn-p" style="width:100%;padding:21px;font-size:18px" id="donateBtn">Give $50</button><p class="note" id="donateNote" role="status"></p>
+<a class="btn btn-p" href="https://gofund.me/8509ade16" target="_blank" rel="noopener noreferrer" style="width:100%;padding:21px;font-size:18px;text-align:center;justify-content:center" id="donateBtn">Give $50</a><p class="note" id="donateNote" role="status"></p>
 <p class="body" style="font-size:13px;line-height:1.5">Helping Hands for Homelessness is completing its 501(c)(3) registration. We will confirm tax-deductibility once it is approved.</p>
 </div>
 </div>
@@ -848,7 +848,6 @@ footer{padding:64px 0 32px!important}
   for (const b of segs) b.addEventListener('click', () => { freq = b.dataset.freq; render(); });
   document.getElementById('giftGo').addEventListener('click', () => { amt = gift; render(); });
   document.getElementById('donateBtn').addEventListener('click', () => {
-    window.open('https://gofund.me/8509ade16', '_blank', 'noopener');
     document.getElementById('donateNote').textContent = 'Opening our GoFundMe page in a new tab. Choose your gift amount there.';
   });
   document.getElementById('partnerForm').addEventListener('submit', (e) => {
